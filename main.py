@@ -2,6 +2,9 @@
 
 Writes one single-sentence roast of overhyped AI agents to entry.txt.
 
+Why it lands: the agent brags the job is finished, but the only thing
+it actually produced is a plan to rename it — confidence, zero delivery.
+
 Python standard library only: no network, no clock, no local imports.
 The output directory comes from MAKEFUN_OUTPUT_DIR and falls back to
 /output. The line is written with no trailing newline, then read back
@@ -23,6 +26,8 @@ def check(line):
         raise SystemExit("roast must not have leading or trailing whitespace")
     if "\n" in line or "\r" in line:
         raise SystemExit("roast must be a single line")
+    if "\t" in line:
+        raise SystemExit("roast must not contain tab characters")
     return line
 
 
